@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Save your details at Lia's Perfume Hub and get scent picks that match your favourite vibes and today's weather.">
+    <title>Lia's Perfume Hub | My Profile</title>
+    <link rel="icon" href="images/rlog.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header id="top">
+        <h1>My Profile</h1>
+        <p><em>Save your details once and get scent picks made for you.</em></p>
+        <p id="greeting"></p>
+
+        <nav>
+            <a href="index.html" title="Head back to the main page">Home</a> |
+            <a href="about.html" title="Meet Lia and read our story">Our Story</a> |
+            <a href="products.html" title="Browse all available perfumes">Shop Perfumes</a> |
+            <a href="profile.html" title="Save your details and get scent picks">My Profile</a> |
+            <a href="index.html#custom-order" title="Place an order or ask for a recommendation">Order Here</a> |
+            <a href="#contact" title="Call, WhatsApp or visit us">Reach Out</a>
+        </nav>
+    </header>
+    <hr>
+
+    <main>
+
+        <!-- Profile form -->
+        <section id="profile-section">
+            <h2>Save Your Details</h2>
+            <p>
+                Fill in the form and click save. We'll remember you the next time you visit, and your details will
+                already be filled in when you place an order.
+            </p>
+
+            <form id="profile-form" novalidate>
+                <fieldset>
+                    <legend>About You</legend>
+
+                    <p>
+                        <label for="profile-name">Full Name:</label><br>
+                        <input type="text" id="profile-name" name="profilename" placeholder="e.g., Ama Boateng">
+                        <span class="error" id="profile-name-error"></span>
+                    </p>
+
+                    <p>
+                        <label for="profile-phone">WhatsApp / Phone Number:</label><br>
+                        <input type="tel" id="profile-phone" name="profilephone" placeholder="+233 53 000 0000">
+                        <span class="error" id="profile-phone-error"></span>
+                    </p>
+
+                    <p>
+                        <label for="profile-area">Hall, Hostel or Delivery Area:</label><br>
+                        <input type="text" id="profile-area" name="profilearea"
+                            placeholder="e.g., Oguaa Hall or Dominase Road">
+                        <span class="error" id="profile-area-error"></span>
+                    </p>
+
+                    <p><strong>Which scent vibes do you love? (Tick all that apply):</strong></p>
+                    <input type="checkbox" id="pv-vanilla" name="vibes" value="vanilla">
+                    <label for="pv-vanilla">Sweet Vanilla &amp; Caramel</label><br>
+
+                    <input type="checkbox" id="pv-oud" name="vibes" value="oud">
+                    <label for="pv-oud">Rich Arabian Oud &amp; Woods</label><br>
+
+                    <input type="checkbox" id="pv-floral" name="vibes" value="floral">
+                    <label for="pv-floral">Soft Rose &amp; Floral</label><br>
+
+                    <input type="checkbox" id="pv-citrus" name="vibes" value="citrus">
+                    <label for="pv-citrus">Fresh Citrus &amp; Clean</label>
+                </fieldset>
+
+                <br>
+
+                <button type="submit">Save My Profile</button>
+                <button type="button" id="clear-profile">Clear My Profile</button>
+            </form>
+
+            <p id="profile-message" role="status"></p>
+        </section>
+        <hr>
+
+        <!-- Saved profile -->
+        <section id="saved">
+            <h2>Your Saved Profile</h2>
+            <div id="profile-card"></div>
+        </section>
+        <hr>
+
+        <!-- Recommendations -->
+        <section id="picks">
+            <h2>Scents Picked For You</h2>
+            <div id="recommendations"></div>
+        </section>
+        <hr>
+
+        <!-- Weather scent pick -->
+        <section id="weather">
+            <h2>Today's Scent Pick</h2>
+            <div id="weather-box">
+                <p id="weather-text">Checking today's weather in Cape Coast...</p>
+            </div>
+        </section>
+        <hr>
+
+    </main>
+
+    <footer id="contact">
+        <p>
+            <strong>Visit or Message Us:</strong> Dominase Road, near UCC Campus, Cape Coast |
+            <a href="tel:+233531794079" title="Call Lia now">Call Lia: +233 53 179 4079</a> |
+            <a href="https://wa.me/233531794079?text=Hi%20Lia%2C%20I%27d%20like%20to%20order%20a%20perfume"
+                target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </p>
+        <p><small>&copy; 2026 Lia's Perfume Hub. All rights reserved. Smell unforgettable.</small></p>
+        <p><a href="#top">Back to Top &uarr;</a></p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,435 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #2b2226;
+    background-color: #dbeeff;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #24608a;
+}
+
+a {
+    color: #b0446b;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: #4a1d3d;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+hr {
+    border: none;
+    border-top: 2px solid #c9a24b;
+    margin: 30px 0;
+}
+
+header {
+    background-color: #24608a;
+    border-bottom: 4px solid #c9a24b;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    color: white;
+    margin: 0 0 10px 0;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border: 1px solid #c9a24b;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: #c9a24b;
+    color: #24608a;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+section {
+    margin-bottom: 20px;
+}
+
+ul,
+ol {
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+mark {
+    background-color: #f3e2b3;
+}
+
+figure {
+    margin: 20px 0;
+    text-align: center;
+}
+
+figure img {
+    border-radius: 10px;
+}
+
+figcaption {
+    font-size: 14px;
+    font-style: italic;
+    color: #6f6269;
+    margin-top: 8px;
+}
+
+#meet-lia img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #c9a24b;
+    margin: 0 auto;
+}
+
+#catalog {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+#catalog>h2,
+#catalog>p {
+    width: 100%;
+}
+
+#catalog article {
+    flex: 1 1 280px;
+    max-width: 320px;
+    background-color: white;
+    border: 1px solid #b9d3ea;
+    border-radius: 10px;
+    padding: 15px;
+    transition: 0.3s;
+}
+
+#catalog>hr {
+    display: none;
+}
+
+#catalog article h3 {
+    margin-top: 0;
+}
+
+#catalog article img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+#catalog article ul {
+    list-style: none;
+    padding-left: 0;
+    font-size: 15px;
+}
+
+#catalog article:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+#catalog article>p:last-child a {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background-color: #24608a;
+    color: white;
+    padding: 10px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+#catalog article>p:last-child a:hover {
+    background-color: #b0446b;
+    color: white;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin: 20px 0;
+}
+
+caption {
+    font-weight: bold;
+    padding: 10px;
+}
+
+th,
+td {
+    border: 1px solid #b9d3ea;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #24608a;
+    color: white;
+}
+
+tbody tr {
+    transition: 0.3s;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #eef6fd;
+}
+
+tbody tr:hover {
+    background-color: #f3e2b3;
+}
+
+tfoot td {
+    background-color: #f3e2b3;
+}
+
+details {
+    background-color: white;
+    border: 1px solid #b9d3ea;
+    border-left: 5px solid #c9a24b;
+    border-radius: 6px;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+details:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+summary {
+    cursor: pointer;
+}
+
+blockquote {
+    background-color: white;
+    border-left: 5px solid #b0446b;
+    margin: 20px 0;
+    padding: 10px 20px;
+    font-style: italic;
+}
+
+dt {
+    font-weight: bold;
+    color: #4a1d3d;
+    margin-top: 10px;
+}
+
+dd {
+    margin-left: 0;
+}
+
+form {
+    max-width: 500px;
+}
+
+fieldset {
+    background-color: white;
+    border: 1px solid #b9d3ea;
+    border-radius: 10px;
+    padding: 15px 20px;
+}
+
+legend {
+    font-weight: bold;
+    color: #4a1d3d;
+    padding: 0 8px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="date"],
+input[list],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #b0446b;
+    outline: none;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+input[type="radio"]+label,
+input[type="checkbox"]+label {
+    font-weight: normal;
+    margin-right: 15px;
+}
+
+button {
+    background-color: #24608a;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #b0446b;
+}
+
+footer {
+    background-color: #24608a;
+    border-top: 4px solid #c9a24b;
+    color: white;
+    text-align: center;
+    padding: 25px 20px;
+    margin-top: 30px;
+}
+
+footer a {
+    color: #c9a24b;
+}
+
+footer a:hover {
+    color: white;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    h3 {
+        font-size: 18px;
+    }
+
+    header {
+        padding: 20px 15px;
+    }
+
+    nav a {
+        font-size: 14px;
+        padding: 6px 10px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    #catalog article {
+        flex: 0 1 47%;
+        max-width: 47%;
+    }
+
+    #catalog article img {
+        height: 200px;
+    }
+
+    th,
+    td {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    form {
+        max-width: 100%;
+    }
+
+    #meet-lia img {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    main {
+        padding: 10px;
+    }
+
+    #catalog article {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    #catalog article img {
+        height: 250px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    fieldset {
+        padding: 10px 12px;
+    }
+
+    button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
