@@ -20,7 +20,7 @@ const prices = {
 };
 
 // Lia's WhatsApp number. No + or spaces, that's just how wa.me wants it
-const LIA_WHATSAPP = "233531794079";
+const LIA_WHATSAPP = "233532812409";
 
 // Says good morning/afternoon/evening, and adds the visitor's name if we saved it before
 function showGreeting() {
