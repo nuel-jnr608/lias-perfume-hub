@@ -1,19 +1,29 @@
 :root {
-    --bg: #120d10;
-    --card: #1e1519;
-    --card-alt: #271c22;
-    --border: #3a2a32;
-    --text: #efe4de;
-    --muted: #b9a9a9;
-    --heading: #e6c277;
+    --bg: #2e2429;
+    --card: #3b2f35;
+    --card-alt: #463840;
+    --border: #5c4953;
+    --text: #f5ede8;
+    --muted: #cdbfbf;
+    --heading: #f0cf88;
     --gold: #c9a24b;
     --rose: #b0446b;
     --rose-light: #e49ab0;
-    --bar: #0a0708;
+    --bar: #231b20;
 }
 
 * {
     box-sizing: border-box;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("images/rlog_outline.png") center / min(85vw, 750px) no-repeat;
+    opacity: 0.16;
+    z-index: -1;
+    pointer-events: none;
 }
 
 body {
@@ -108,7 +118,7 @@ li {
 }
 
 mark {
-    background-color: #5a4520;
+    background-color: #6b5326;
     color: #fff1c9;
     padding: 0 3px;
     border-radius: 3px;
@@ -253,7 +263,7 @@ td {
 }
 
 th {
-    background-color: #2d1a24;
+    background-color: #4d3140;
     color: var(--heading);
 }
 
@@ -262,11 +272,11 @@ tbody tr {
 }
 
 tbody tr:nth-child(even) {
-    background-color: #241a20;
+    background-color: #35292f;
 }
 
 tbody tr:hover {
-    background-color: #3a2a1f;
+    background-color: #4f3e31;
 }
 
 tfoot td {
@@ -341,9 +351,9 @@ textarea {
     width: 100%;
     padding: 10px;
     margin-top: 5px;
-    background-color: #140f12;
+    background-color: #2a2127;
     color: var(--text);
-    border: 1px solid #4a3641;
+    border: 1px solid #6f5a65;
     border-radius: 6px;
     font-size: 16px;
     transition: 0.3s;
@@ -351,7 +361,7 @@ textarea {
 
 input::placeholder,
 textarea::placeholder {
-    color: #8c7b80;
+    color: #a8979d;
 }
 
 input:focus,
