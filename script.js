@@ -1,7 +1,9 @@
 const perfumes = [
     { id: "black-friday", type: "sweet" }, { id: "element", type: "fresh" }, { id: "rose-quartz", type: "floral" }, { id: "cybele", type: "woody" },
     { id: "club-de-nuit", type: "floral" }, { id: "storm", type: "woody" }, { id: "olympea", type: "sweet" }, { id: "arabian-night", type: "woody" },
-    { id: "zenith", type: "woody" }, { id: "sauvage-dior", type: "fresh" }, { id: "majestic", type: "woody" }
+    { id: "zenith", type: "woody" }, { id: "sauvage-dior", type: "fresh" }, { id: "majestic", type: "woody" },
+    { id: "french-essence", type: "floral" }, { id: "miss-dior", type: "floral" }, { id: "sunset-in-paris", type: "sweet" }, { id: "versace", type: "fresh" }, { id: "the-souq", type: "woody" },
+    { id: "you", type: "sweet" }, { id: "creed", type: "woody" }, { id: "shakira", type: "fresh" }, { id: "midnight-dream", type: "sweet" }, { id: "eternity", type: "fresh" }
 ];
 
 // Prices from my shop page (in GH₵). "box" is the full 100ml bottle, "decant" is the small 10ml one
@@ -16,7 +18,17 @@ const prices = {
     "arabian-night": { box: 300, decant: 50 },
     "zenith": { box: 350, decant: 55 },
     "sauvage-dior": { box: 520, decant: 80 },
-    "majestic": { box: 280, decant: 50 }
+    "majestic": { box: 280, decant: 50 },
+    "french-essence": { box: 330, decant: 55 },
+    "miss-dior": { box: 480, decant: 75 },
+    "sunset-in-paris": { box: 320, decant: 50 },
+    "versace": { box: 400, decant: 65 },
+    "the-souq": { box: 300, decant: 50 },
+    "you": { box: 460, decant: 70 },
+    "creed": { box: 550, decant: 85 },
+    "shakira": { box: 260, decant: 45 },
+    "midnight-dream": { box: 310, decant: 50 },
+    "eternity": { box: 360, decant: 55 }
 };
 
 // Lia's WhatsApp number. No + or spaces, that's just how wa.me wants it
