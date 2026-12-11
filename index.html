@@ -203,7 +203,7 @@
             <p><strong>December Restock Progress:</strong> <progress value="85" max="100">85%</progress> (85% of new
                 stock unpacked &amp; ready!)</p>
 
-            <form id="order-form" action="/submit-order" method="POST" novalidate>
+            <form id="order-form" novalidate>
 
                 <!-- Part 1: Contact and delivery -->
                 <fieldset>
@@ -253,6 +253,17 @@
                         <label for="perfume">Choose a Perfume:</label><br>
                         <select id="perfume" name="perfume" required>
                             <option value="">Pick a perfume</option>
+                            <option value="black-friday">Black Friday</option>
+                            <option value="element">Element</option>
+                            <option value="rose-quartz">Rose Quartz</option>
+                            <option value="cybele">Cybele Black Intense</option>
+                            <option value="club-de-nuit">Club de Nuit Woman</option>
+                            <option value="storm">Storm Elixir Tonight</option>
+                            <option value="olympea">Olympea</option>
+                            <option value="arabian-night">Arabian Night</option>
+                            <option value="zenith">Zenith</option>
+                            <option value="sauvage-dior">Sauvage Dior</option>
+                            <option value="majestic">Majestic</option>
                         </select>
                         <span class="error" id="perfume-error"></span>
                     </p>
@@ -274,20 +285,6 @@
                     </p>
 
                     <p id="estimate">Pick a perfume and a bottle size to see an estimated price.</p>
-                    <select id="perfume" name="perfume" required>
-    <option value="">Pick a perfume</option>
-    <option value="black-friday">Black Friday</option>
-    <option value="element">Element</option>
-    <option value="rose-quartz">Rose Quartz</option>
-    <option value="cybele">Cybele Black Intense</option>
-    <option value="club-de-nuit">Club de Nuit Woman</option>
-    <option value="storm">Storm Elixir Tonight</option>
-    <option value="olympea">Olympea</option>
-    <option value="arabian-night">Arabian Night</option>
-    <option value="zenith">Zenith</option>
-    <option value="sauvage-dior">Sauvage Dior</option>
-    <option value="majestic">Majestic</option>
-</select>
 
                     <p><strong>Who is this scent for?</strong></p>
                     <input type="radio" id="for-her" name="target" value="feminine" required>
