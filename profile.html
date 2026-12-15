@@ -8,14 +8,17 @@
         content="Save your details at Lia's Perfume Hub and get scent picks that match your favourite vibes and today's weather.">
     <title>Lia's Perfume Hub | My Profile</title>
     <link rel="icon" href="images/rlog.png" type="image/png">
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
+    <div class="announcement"><span class="pulse-dot"></span> SAME-DAY DELIVERY AROUND UCC <span>&#10022;</span> Order before 3:00 PM</div>
+
     <header id="top">
-        <h1>My Profile</h1>
+        <h1><img class="logo" src="images/rlog.png" alt="Lia's Perfume Hub logo" width="72" height="72"><span>My Profile</span></h1>
         <p><em>Save your details once and get scent picks made for you.</em></p>
         <p id="greeting"></p>
 
@@ -31,6 +34,31 @@
     <hr>
 
     <main>
+
+        <section class="home-hero">
+            <div class="hero-copy">
+                <span class="eyebrow">&#10033; YOUR SCENT PROFILE</span>
+                <h2>Tell us<br><em>your vibe.</em></h2>
+                <p>Save your name, number and favourite scent vibes once, and we'll fill in your orders and suggest perfumes you'll love.</p>
+                <div class="hero-actions">
+                    <a class="button" href="#profile-form">Save my profile &#8599;</a>
+                    <a class="text-link" href="products.html">Shop the shelf &#8595;</a>
+                </div>
+            </div>
+            <div class="hero-showcase" aria-label="Preview of Lia's Perfume Hub">
+                <span class="chip chip-one"><b>&#10022; Real scents</b><small>No guesswork</small></span>
+                <div class="showcase-window">
+                    <div class="window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>LIA'S PROFILE / YOU</span></div>
+                    <div class="window-body">
+                        <img src="images/rlog.png" alt="Lia's Perfume Hub logo" width="130" height="130">
+                        <h3>Make it yours</h3>
+                        <div class="mini-row"><a href="products.html">Shop</a><a href="index.html#custom-order">Order</a><a href="about.html">Our story</a></div>
+                    </div>
+                </div>
+                <span class="chip chip-two"><b>&#8599; Same-day delivery</b><small>Hostel &amp; town</small></span>
+            </div>
+        </section>
+
 
         <!-- Profile form -->
         <section id="profile-section">
