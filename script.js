@@ -7,6 +7,9 @@ const perfumes = [
 ].map(([id, name, type, boxPrice, decantPrice]) => ({ id, name, type, boxPrice, decantPrice }));
 const scentVibes = { vanilla: ["Sweet Vanilla & Caramel", "sweet"], oud: ["Rich Arabian Oud & Woods", "woody"], floral: ["Soft Rose & Floral", "floral"], citrus: ["Fresh Citrus & Clean", "fresh"] };
 const LIA_WHATSAPP_NUMBER = "233532812409";
+const SHOP = { open: 8, close: 20, cutoff: 15, refillDiscount: 0.15 };
+const store = { get: (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } }, set: (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { } } };
+const toast = text => { const note = makeElement("div", text, { className: "toast", role: "status" }); document.body.append(note); setTimeout(() => note.classList.add("show"), 20); setTimeout(() => note.remove(), 3400); };
 const byId = id => document.getElementById(id);
 const countDigits = id => byId(id).value.replace(/\D/g, "").length;
 const makeElement = (tag, text, extras) => Object.assign(document.createElement(tag), { textContent: text }, extras);
@@ -35,10 +38,16 @@ function showProfile(profile) {
     addList(picksBox, picks.slice(0, 8).map(perfume => [makeElement("a", perfume.name, { href: "products.html#" + perfume.id })]));
 }
 
+function refreshProfile(profile) {
+    showProfile(profile);
+    const saved = store.get("liaFavorites", []).filter(id => perfumes.some(perfume => perfume.id === id));
+    if (saved.length) { byId("profile-card").append(makeElement("p", "♥ Your saved perfumes:")); addList(byId("profile-card"), saved.map(id => [makeElement("a", perfumes.find(perfume => perfume.id === id).name, { href: "products.html#" + id })])); }
+}
+
 if (byId("profile-form")) {
     const profileForm = byId("profile-form"), statusMessage = byId("profile-message"), savedProfile = getSavedProfile(), vibeBoxes = profileForm.querySelectorAll('input[name="vibes"]'), profileFields = ["name", "phone", "area"];
     if (savedProfile) { profileFields.forEach(field => { byId("profile-" + field).value = savedProfile[field]; }); vibeBoxes.forEach(checkbox => { checkbox.checked = savedProfile.vibes.includes(checkbox.value); }); }
-    showProfile(savedProfile);
+    refreshProfile(savedProfile);
     profileForm.addEventListener("submit", event => {
         event.preventDefault();
         const [name, phone, area] = profileFields.map(field => byId("profile-" + field).value.trim()), firstName = name.split(" ")[0];
@@ -46,18 +55,21 @@ if (byId("profile-form")) {
         if (!allGood) { statusMessage.textContent = "Please fix the highlighted fields and try again."; return; }
         const profile = { name, phone, area, vibes: [...vibeBoxes].filter(checkbox => checkbox.checked).map(checkbox => checkbox.value) };
         localStorage.setItem("liaProfile", JSON.stringify(profile)); localStorage.setItem("liaName", firstName);
-        showGreeting(); showProfile(profile); statusMessage.textContent = "Saved, " + firstName + "! We'll remember you next time, and your details will be ready on the order form.";
+        showGreeting(); refreshProfile(profile); statusMessage.textContent = "Saved, " + firstName + "! We'll remember you next time, and your details will be ready on the order form.";
     });
     byId("clear-profile").addEventListener("click", () => {
         localStorage.removeItem("liaProfile"); localStorage.removeItem("liaName"); profileForm.reset();
-        checkFields(profileFields.map(field => ["profile-" + field + "-error", true, ""])); showGreeting(); showProfile(null); statusMessage.textContent = "Your profile has been cleared.";
+        checkFields(profileFields.map(field => ["profile-" + field + "-error", true, ""])); showGreeting(); refreshProfile(null); statusMessage.textContent = "Your profile has been cleared.";
     });
 }
 
 if (byId("order-form")) {
     const orderForm = byId("order-form"), perfumeSelect = byId("perfume"), sizeSelect = byId("bottlesize"), orderStatus = byId("order-summary"), savedProfile = getSavedProfile();
     const defaultEstimate = "Pick a perfume and a bottle size to see an estimated price.", valueOf = id => byId(id).value.trim();
-    if (savedProfile) { byId("name").value = savedProfile.name; byId("number").value = savedProfile.phone; byId("residency").value = savedProfile.area; savedProfile.vibes.forEach(vibe => { byId(vibe).checked = true; }); }
+    const draftFields = ["name", "number", "email", "residency", "date", "ordernote"], draft = store.get("liaDraft", {});
+    draftFields.forEach(id => { byId(id).value = draft[id] || ""; });
+    if (savedProfile) { byId("name").value ||= savedProfile.name; byId("number").value ||= savedProfile.phone; byId("residency").value ||= savedProfile.area; savedProfile.vibes.forEach(vibe => { byId(vibe).checked = true; }); }
+    orderForm.addEventListener("input", () => store.set("liaDraft", Object.fromEntries(draftFields.map(id => [id, byId(id).value]))));
     const workOutPrice = () => {
         const chosen = perfumes.find(perfume => perfume.id === perfumeSelect.value), size = sizeSelect.value, price = chosen && (size === "10ml-decant" ? chosen.decantPrice : size === "100ml-edp" ? chosen.boxPrice : null);
         if (!chosen || !size) { return { text: defaultEstimate }; }
@@ -67,33 +79,78 @@ if (byId("order-form")) {
     };
     const updatePriceEstimate = () => { byId("estimate").textContent = workOutPrice().text; }; [perfumeSelect, sizeSelect].forEach(select => select.addEventListener("change", updatePriceEstimate));
     byId("budget").addEventListener("input", event => { byId("budget-output").textContent = "GH₵ " + event.target.value; });
+    const cart = [], cartBox = makeElement("div", "", { id: "cart" }), refill = makeElement("input", "", { type: "checkbox", id: "refill" });
+    const refillLabel = makeElement("label", " I'm bringing an empty Lia's bottle (15% off)", { htmlFor: "refill", className: "refill" }), addButton = makeElement("button", "+ Add this perfume to my order", { type: "button", className: "add-btn" });
+    refillLabel.prepend(refill); byId("estimate").after(addButton, cartBox, refillLabel);
+    const currentItem = () => { const chosen = perfumes.find(perfume => perfume.id === perfumeSelect.value); return chosen && sizeSelect.value ? { name: chosen.name, size: sizeSelect.options[sizeSelect.selectedIndex].text, price: workOutPrice().price ?? null } : null; };
+    const totals = items => { const subtotal = items.reduce((sum, item) => sum + (item.price ?? 0), 0); return { subtotal, due: refill.checked ? subtotal * (1 - SHOP.refillDiscount) : subtotal }; };
+    const renderCart = () => {
+        const rows = cart.map((item, index) => { const row = makeElement("div", "", { className: "cart-item" }); row.append(makeElement("span", item.name + " · " + item.size + (item.price ? " · GH₵ " + item.price + ".00" : " · price on request")), makeElement("button", "✕", { type: "button", ariaLabel: "Remove " + item.name, onclick: () => { cart.splice(index, 1); renderCart(); } })); return row; });
+        const { subtotal, due } = totals(cart);
+        cartBox.replaceChildren(...rows, ...(subtotal ? [makeElement("p", "Total: GH₵ " + due.toFixed(2) + (refill.checked ? " (15% refill discount applied)" : ""), { className: "cart-total" })] : []));
+    };
+    refill.addEventListener("change", renderCart);
+    addButton.addEventListener("click", () => {
+        const item = currentItem();
+        if (!item) { toast("Pick a perfume and a bottle size first."); return; }
+        cart.push(item); renderCart(); toast(item.name + " added to your order."); perfumeSelect.value = sizeSelect.value = ""; updatePriceEstimate();
+    });
     orderForm.addEventListener("submit", event => {
         event.preventDefault();
-        const scentFor = orderForm.querySelector('input[name="target"]:checked');
+        const items = [...cart, ...(currentItem() ? [currentItem()] : [])], scentFor = orderForm.querySelector('input[name="target"]:checked');
         const allGood = checkFields([["name-error", valueOf("name").length >= 3, "Please enter your full name."], ["number-error", countDigits("number") >= 10, "Please enter a valid phone number."],
             ["email-error", valueOf("email").includes("@"), "Please enter a valid email address."], ["residency-error", valueOf("residency") !== "", "Please tell us where to deliver."],
-            ["perfume-error", perfumeSelect.value !== "", "Please pick a perfume."], ["bottlesize-error", sizeSelect.value !== "", "Please pick a bottle size."], ["target-error", scentFor !== null, "Please choose who the scent is for."]]);
-        if (!allGood) { orderStatus.textContent = "Please fix the highlighted fields and try again."; return; }
-        const firstName = valueOf("name").split(" ")[0], priceInfo = workOutPrice(), chosenVibes = [...orderForm.querySelectorAll('input[name="notes"]:checked')].map(checkbox => checkbox.value).join(", ") || "none";
+            ["perfume-error", items.length > 0 || perfumeSelect.value !== "", "Please pick a perfume."], ["bottlesize-error", items.length > 0 || sizeSelect.value !== "", "Please pick a bottle size."], ["target-error", scentFor !== null, "Please choose who the scent is for."]]);
+        if (!allGood || !items.length) { orderStatus.textContent = "Please fix the highlighted fields and try again."; return; }
+        const firstName = valueOf("name").split(" ")[0], { subtotal, due } = totals(items), chosenVibes = [...orderForm.querySelectorAll('input[name="notes"]:checked')].map(checkbox => checkbox.value).join(", ") || "none";
         const orderMessage = "Hi Lia, I'd like to place an order!\n\nName: " + valueOf("name") + "\nPhone: " + valueOf("number") + "\nEmail: " + valueOf("email") + "\nDelivery: " + valueOf("residency") + "\nDelivery date: " + (valueOf("date") || "not specified") +
-            "\n\nPerfume: " + perfumeSelect.options[perfumeSelect.selectedIndex].text + "\nSize: " + sizeSelect.options[sizeSelect.selectedIndex].text + "\n" + (priceInfo.price ? "Estimated price: GH₵ " + priceInfo.price + ".00\n" : "") +
-            "For: " + scentFor.value + "\nScent vibes: " + chosenVibes + "\nBudget: GH₵ " + valueOf("budget") + "\nNote: " + (valueOf("ordernote") || "none");
-        const whatsappLink = "https://wa.me/" + LIA_WHATSAPP_NUMBER + "?text=" + encodeURIComponent(orderMessage); localStorage.setItem("liaName", firstName); showGreeting();
+            "\n\nItems:\n" + items.map((item, index) => (index + 1) + ". " + item.name + " - " + item.size + (item.price ? " - GH₵ " + item.price + ".00" : "")).join("\n") + (subtotal ? "\nEstimated total: GH₵ " + due.toFixed(2) + (refill.checked ? " (15% refill discount)" : "") : "") +
+            "\n\nFor: " + scentFor.value + "\nScent vibes: " + chosenVibes + "\nBudget: GH₵ " + valueOf("budget") + "\nNote: " + (valueOf("ordernote") || "none");
+        const whatsappLink = "https://wa.me/" + LIA_WHATSAPP_NUMBER + "?text=" + encodeURIComponent(orderMessage); localStorage.setItem("liaName", firstName); store.set("liaDraft", {}); showGreeting();
         orderStatus.textContent = "Thank you, " + firstName + "! Opening WhatsApp so you can send your order to Lia...";
-        orderForm.reset(); byId("budget-output").textContent = "GH₵ 250"; updatePriceEstimate(); if (!window.open(whatsappLink, "_blank")) { window.location.href = whatsappLink; }
+        orderForm.reset(); cart.length = 0; renderCart(); byId("budget-output").textContent = "GH₵ 250"; updatePriceEstimate();
+        if (!window.open(whatsappLink, "_blank")) { navigator.clipboard?.writeText(orderMessage).then(() => toast("Order copied. Paste it into WhatsApp."), () => { }); window.location.href = whatsappLink; }
     });
 }
 
 if (byId("search")) {
-    let activeType = "all";
+    let activeType = "all", maxPrice = Infinity;
+    const favorites = new Set(store.get("liaFavorites", [])), tools = byId("shelf-tools"), buttons = byId("filter-buttons");
     const filterShelf = () => {
-        for (const perfume of perfumes) { byId(perfume.id).hidden = !(byId(perfume.id).textContent.toLowerCase().includes(byId("search").value.trim().toLowerCase()) && (activeType === "all" || perfume.type === activeType)); }
+        for (const perfume of perfumes) {
+            const matches = byId(perfume.id).textContent.toLowerCase().includes(byId("search").value.trim().toLowerCase()), typeOk = activeType === "all" || (activeType === "saved" ? favorites.has(perfume.id) : perfume.type === activeType);
+            byId(perfume.id).hidden = !(matches && typeOk && perfume.boxPrice <= maxPrice);
+        }
         byId("no-results").hidden = document.querySelectorAll("article:not([hidden])").length > 0;
     };
+    buttons.append(makeElement("button", "♥ Saved", { type: "button", className: "filter-btn" }));
+    buttons.lastElementChild.dataset.type = "saved";
+    const sorter = makeElement("select", "", { id: "sort", ariaLabel: "Sort perfumes" }), budgetFilter = makeElement("select", "", { id: "price-filter", ariaLabel: "Filter by price" });
+    [["default", "Sort: Featured"], ["low", "Price: low to high"], ["high", "Price: high to low"]].forEach(([value, label]) => sorter.append(new Option(label, value)));
+    [[Infinity, "Any price"], [300, "Under GH₵ 300"], [400, "Under GH₵ 400"], [500, "Under GH₵ 500"]].forEach(([value, label]) => budgetFilter.append(new Option(label, value)));
+    sorter.addEventListener("change", () => [...perfumes].sort((a, b) => sorter.value === "default" ? perfumes.indexOf(a) - perfumes.indexOf(b) : sorter.value === "low" ? a.boxPrice - b.boxPrice : b.boxPrice - a.boxPrice).forEach(perfume => byId("catalog").append(byId(perfume.id))));
+    budgetFilter.addEventListener("change", () => { maxPrice = Number(budgetFilter.value); filterShelf(); });
+    tools.append(makeElement("div", "", { className: "shelf-controls" })); tools.lastElementChild.append(sorter, budgetFilter);
+    perfumes.forEach(perfume => {
+        const heart = makeElement("button", "", { type: "button", className: "heart", ariaLabel: "Save " + perfume.name }), paint = () => { heart.textContent = favorites.has(perfume.id) ? "♥" : "♡"; heart.setAttribute("aria-pressed", favorites.has(perfume.id)); };
+        heart.addEventListener("click", () => { favorites.has(perfume.id) ? favorites.delete(perfume.id) : favorites.add(perfume.id); store.set("liaFavorites", [...favorites]); paint(); toast(favorites.has(perfume.id) ? perfume.name + " saved to your favourites." : perfume.name + " removed."); filterShelf(); });
+        paint(); byId(perfume.id).querySelector("figure").append(heart);
+    });
     byId("search").addEventListener("input", filterShelf);
     document.querySelectorAll(".filter-btn").forEach(button => button.addEventListener("click", () => {
         activeType = button.dataset.type; document.querySelector(".filter-btn.active").classList.remove("active"); button.classList.add("active"); filterShelf();
     }));
 }
+
+const banner = document.querySelector(".announcement");
+if (banner) {
+    const timer = makeElement("span", "", { className: "countdown" }); banner.append(timer);
+    const tick = () => { const now = new Date(), left = new Date(now).setHours(SHOP.cutoff, 0, 0, 0) - now; timer.textContent = left > 0 ? "⏳ " + Math.floor(left / 3600000) + "h " + Math.floor(left % 3600000 / 60000) + "m left for same-day delivery" : "Orders placed now go out tomorrow"; };
+    tick(); setInterval(tick, 30000);
+}
+const isOpen = new Date().getHours() >= SHOP.open && new Date().getHours() < SHOP.close;
+byId("greeting").after(makeElement("span", isOpen ? "● Open now" : "● Closed, we'll reply in the morning", { className: "status-badge " + (isOpen ? "open" : "closed") }));
+const toTop = makeElement("button", "↑", { type: "button", className: "to-top", ariaLabel: "Back to top", onclick: () => scrollTo({ top: 0, behavior: "smooth" }) });
+document.body.append(toTop); addEventListener("scroll", () => toTop.classList.toggle("visible", scrollY > 500));
 
 showGreeting(); if (byId("weather-text")) { showWeather(); }
