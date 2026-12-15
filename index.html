@@ -8,14 +8,17 @@
         content="Shop original designer perfumes, pocket-sized decants and long-lasting Arabian oils at Lia's Perfume Hub.">
     <title>Lia's Perfume Hub | Home</title>
     <link rel="icon" href="images/rlog.png" type="image/png">
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
+    <div class="announcement"><span class="pulse-dot"></span> SAME-DAY DELIVERY AROUND UCC <span>&#10022;</span> Order before 3:00 PM</div>
+
     <header id="top">
-        <h1>Lia's Perfume Hub</h1>
+        <h1><img class="logo" src="images/rlog.png" alt="Lia's Perfume Hub logo" width="72" height="72"><span>Lia's Perfume Hub</span></h1>
         <p><em>Your plug for signature scents, Arabian ouds and a little everyday luxury.</em></p>
         <p id="greeting"></p>
 
@@ -34,60 +37,79 @@
     <main>
 
         <!-- Welcome section -->
-        <section id="intro">
-            <h2>Smell Amazing, Every Single Day</h2>
+        <section id="intro" class="home-hero">
+            <div class="hero-copy">
+                <span class="eyebrow">&#10033; SCENTS FOR EVERY MOOD</span>
+                <h2>Smell like you<br><em>mean it.</em></h2>
+                <p>Lia's Perfume Hub is your plug for original designer bottles, pocket-sized decants and rich Arabian oils, picked for students who want to smell amazing without wrecking their budget.</p>
+                <div class="hero-actions">
+                    <a class="button" href="products.html">Browse the shelf &#8599;</a>
+                    <a class="text-link" href="#custom-order">Order now &#8595;</a>
+                </div>
+                <div class="hero-note"><span>&#10022;</span><div><strong>Tested before it's sold.</strong><small>Every bottle stays fresh from lecture to night.</small></div></div>
+            </div>
+            <div class="hero-showcase" aria-label="Preview of Lia's shelf">
+                <span class="chip chip-one"><b>&#10022; Real scents</b><small>No guesswork</small></span>
+                <div class="showcase-window">
+                    <div class="window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>LIA'S SHELF / DISCOVER</span></div>
+                    <div class="window-body">
+                        <img src="images/rlog.png" alt="Lia's Perfume Hub logo" width="130" height="130">
+                        <h3>What's your vibe today?</h3>
+                        <div class="mini-row"><a href="products.html">Sweet</a><a href="products.html">Floral</a><a href="products.html">Woody</a><a href="products.html">Fresh</a></div>
+                    </div>
+                </div>
+                <span class="chip chip-two"><b>&#8599; Same-day delivery</b><small>Hostel &amp; town</small></span>
+            </div>
+        </section>
 
-            <figure>
-                <img src="images/perfume-banner (1).jpg"
-                    alt="Amber and crystal perfume bottles arranged beside dried vanilla pods and rose petals"
-                    width="800">
-                <figcaption>
-                    Here's a peek at Lia's shelf: handpicked designer bottles, 10ml pocket sprays and thick Arabian
-                    oils, all ready for same-day delivery around UCC and Cape Coast.
-                </figcaption>
-            </figure>
+        <section class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>&#10033; DESIGNER BOTTLES</span><span>&#10033; 10ML DECANTS</span><span>&#10033; ARABIAN OILS</span><span>&#10033; SAME-DAY DELIVERY</span><span>&#10033; 15% REFILL DISCOUNT</span>
+                <span>&#10033; DESIGNER BOTTLES</span><span>&#10033; 10ML DECANTS</span><span>&#10033; ARABIAN OILS</span><span>&#10033; SAME-DAY DELIVERY</span><span>&#10033; 15% REFILL DISCOUNT</span>
+            </div>
+        </section>
 
-            <p>
-                Welcome to <strong>Lia's Perfume Hub</strong>, your go-to scent plug for fragrances that turn heads
-                without wrecking your student budget. Maybe you're into <mark>warm vanilla, sweet amber and smoky
-                    oud</mark> for evenings out, or you'd rather have something clean and breezy for early lectures.
-                Either way, <em>we'll help you find a signature scent that feels like you</em>. Every bottle and oil
-                on our shelf has been tested, so it stays fresh on your skin from your first lecture right through to
-                the night.
-            </p>
+        <section id="why">
+            <h2>Find the Scent That's You</h2>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <div class="feature-art art-1">ORIGINALS</div>
+                    <div class="feature-body"><h3>Sealed designer bottles</h3><p>Original 100ml boxes you can trust, straight from the shelf.</p><a href="products.html">Shop bottles &#8599;</a></div>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-art art-2">10ML</div>
+                    <div class="feature-body"><h3>Pocket-friendly decants</h3><p>Try a scent for a few days before you commit to a full bottle.</p><a href="products.html">Try a decant &#8599;</a></div>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-art art-3">OUDS</div>
+                    <div class="feature-body"><h3>Rich Arabian oils</h3><p>Thick, long-lasting roll-ons that stay with you all day.</p><a href="products.html">Find an oil &#8599;</a></div>
+                </article>
+            </div>
+        </section>
 
-            <h3>Why Everyone Loves Shopping With Lia</h3>
-            <ul>
-                <li><strong>Real Scents, No Guesswork:</strong> Pick between sealed original designer perfumes or
-                    rich, pure French and Arabian oils that really do last all day.</li>
-                <li><strong>Same-Day Hostel &amp; Town Delivery:</strong> Order before 3:00 PM and we'll bring your
-                    package straight to your hall, hostel or doorstep the very same day.</li>
-                <li><strong>Pocket-Friendly 10ml Decants:</strong> Not ready to commit to a full 100ml bottle? Start
-                    with a 5ml or 10ml travel spray and see how it wears on your skin first.</li>
-                <li><strong>15% Refill Discount:</strong> Bring back any clean Lia's Hub bottle and take 15% off
-                    whenever you come in for a refill.</li>
-            </ul>
-
-            <h3>How to Get Your Next Scent</h3>
+        <section id="how">
+            <h2>Three Easy Steps</h2>
             <ol>
-                <li>Have a look at our price chart below to find a scent type and bottle size that suits your
-                    budget.</li>
-                <li>Fill in the quick order form further down, or just send us a message on WhatsApp.</li>
-                <li>Tell us your hall, hostel or town drop-off spot, then get ready to smell amazing!</li>
+                <li><strong>Pick your scent.</strong> Check the price chart below and choose a type and size that suits your budget.</li>
+                <li><strong>Send your order.</strong> Fill in the quick form further down, or message us on WhatsApp.</li>
+                <li><strong>Get it delivered.</strong> Tell us your hall, hostel or town drop-off spot, then get ready to smell amazing!</li>
             </ol>
         </section>
-        <hr>
 
-        <!-- Scent suggestion based on today's weather (filled in by script.js) -->
         <section id="weather">
             <h2>Today's Scent Pick</h2>
             <div id="weather-box">
                 <p id="weather-text">Checking today's weather in Cape Coast...</p>
             </div>
         </section>
+
+        <section class="statement">
+            <h2>Your signature scent<br>is waiting.</h2>
+            <p>Order before 3:00 PM and we'll bring it to your hall, hostel or doorstep the very same day.</p>
+            <a class="button button-light" href="#custom-order">Place an order &#8599;</a>
+        </section>
         <hr>
 
-        <!-- Table comparing perfume types, how long they last and their prices -->
         <section id="comparison">
             <h2>Strengths, Wear Time &amp; Starting Prices</h2>
             <p>
